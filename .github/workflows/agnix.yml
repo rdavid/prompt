@@ -6,8 +6,14 @@
 name: agnix
 'on':
   pull_request:
+    paths: &paths
+      - .claude/**
+      - AGENTS.md
+      - README.txt
+      - .github/workflows/agnix.yml
   push:
     branches: [master]
+    paths: *paths
   workflow_dispatch:
 permissions:
   contents: read

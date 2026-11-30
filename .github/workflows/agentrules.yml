@@ -8,6 +8,7 @@ name: agentrules
 'on':
   pull_request:
     paths: &paths
+      - AGENTS.md
       - README.txt
       - .github/workflows/agentrules.yml
   push:
@@ -34,7 +35,10 @@ jobs:
           sum=ce6543714ea5557539c1dd192423c1894d903be772c3f752e607fa11a8696548
           ver=0.2.0
           python3 -m venv venv
-          printf 'agent-rules-lint==%s --hash=sha256:%s\n' "$ver" "$sum" \
+          printf \
+            'agent-rules-lint==%s --hash=sha256:%s\n' \
+            "$ver" \
+            "$sum" \
             >requirements.txt
           venv/bin/pip install \
             --quiet \
