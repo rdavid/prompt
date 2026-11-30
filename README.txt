@@ -33,6 +33,7 @@ Apply this in scripts and in documentation examples.
 Order command parameters alphabetically, such as id -nu, not id -un.
 Prefer the single-quoted printf format over backslash escapes.
 Choose the escaped form only when it takes fewer characters.
+Quote a file name only when it contains spaces or special characters.
 Order functions with main first, then the rest alphabetically by name.
 Declare function variables with local.
 POSIX does not define it, but BusyBox, dash, and mksh support it.
