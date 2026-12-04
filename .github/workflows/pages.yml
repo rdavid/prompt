@@ -1,11 +1,12 @@
 # SPDX-FileCopyrightText: 2026 David Rabkin
 # SPDX-License-Identifier: 0BSD
 #
-# Builds README.txt into the project's GitHub Pages site. The deploy job's
-# pages:write permission publishes the built site, and id-token:write
-# OIDC-authenticates the deployment. A pull request runs the build alone, so a
-# broken site fails before it lands. Only the master ref deploys, so a manual
-# run on another branch builds without publishing.
+# Builds README.txt into the project's GitHub Pages site with a pinned pandoc
+# release, verified by its checksum. The deploy job's pages:write permission
+# publishes the built site, and id-token:write OIDC-authenticates the
+# deployment. A pull request runs the build alone, so a broken site fails
+# before it lands. Only the master ref deploys, so a manual run on another
+# branch builds without publishing.
 ---
 name: pages
 'on':
@@ -35,13 +36,29 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends --yes pandoc
+          srv=https://github.com/jgm/pandoc
+          sum=c5f4720cdefb3f7bdc5d07202ef579feef0d1370773c873804dd8fdaa8c4f1b8
+          ver=3.14
+          tgz=pandoc-$ver-linux-amd64.tar.gz
+          curl \
+            --fail \
+            --location \
+            --output "$tgz" \
+            --retry 3 \
+            --show-error \
+            --silent \
+            "$srv/releases/download/$ver/$tgz"
+          printf '%s  %s\n' "$sum" "$tgz" | sha256sum --check --status
+          tar \
+            --extract \
+            --file "$tgz" \
+            --strip-components 2 \
+            "pandoc-$ver/bin/pandoc"
       - run: |
           mkdir _site
           cp .github/pages/favicon.svg _site/favicon.svg
           { printf '~~~~\n'; cat README.txt; printf '~~~~\n'; } |
-            pandoc \
+            ./pandoc \
               --from markdown \
               --to html5 \
               --standalone \
