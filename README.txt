@@ -3,15 +3,12 @@
 Keep chat replies short and easy to understand.
 These guidelines apply to every repository.
 A repository-level AGENTS.md overrides them on any conflict.
-Favor aesthetics over functionality.
 
 ## Style
 
 Match the existing style of each repository before introducing anything new.
-Follow its indentation, naming, comment density, and file layout.
 Keep lines to roughly 79 characters unless the project sets another limit.
 Start every sentence on a new line in Markdown files, except in comments.
-Prefer portable, minimal solutions over clever ones.
 Avoid semicolons in comments, prose, commit messages, and pull requests.
 Split clauses into sentences instead.
 Link another project through its GitHub Pages site when it publishes one.
@@ -57,9 +54,6 @@ Indent the directive one extra space to mark it as subordinate.
 Use the project's task runner instead of invoking tools directly.
 Add or update tests for every behavior change.
 Run the lint and test targets before submitting.
-Keep tests deterministic and portable across every supported environment.
-In scripts that run under errexit, capture an expected failure with
-|| ret=$? and compare ret afterward.
 Write success cases and failure cases as separate test scripts.
 Configure Dependabot to open one pull request per dependency.
 Omit the groups key from every dependabot.yml.
