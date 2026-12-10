@@ -2,7 +2,7 @@
 
 Keep chat replies short and easy to understand.
 These guidelines apply to every repository.
-A repository-level AGENTS.md overrides them on any conflict.
+A repository's own AGENTS.md or CLAUDE.md overrides them on any conflict.
 
 ## Style
 
@@ -18,6 +18,7 @@ Fall back to the repository URL otherwise.
 
 Write comments in third-person singular, starting each with a capital letter.
 Comment only in file and function descriptions, never in function bodies.
+Shellcheck directives are the only exception.
 Write a function's description as one block above its name.
 Allow multiple sentences on one line in a comment.
 
@@ -27,7 +28,7 @@ Write POSIX sh only and avoid Bash features, since scripts run on BusyBox.
 Prefer a long flag that BSD, BusyBox, and GNU share.
 For example, use git commit --all over -a.
 Apply this in scripts and in documentation examples.
-Order command parameters alphabetically, such as id -nu, not id -un.
+Order combined short flags alphabetically, such as id -nu, not id -un.
 Prefer the single-quoted printf format over backslash escapes.
 Choose the escaped form only when it takes fewer characters.
 Quote a file name only when it contains spaces or special characters.
@@ -71,7 +72,8 @@ Omit AI signatures, generated-by trailers, and co-authors.
 Apply the same rule to pull requests, issues, and code comments.
 Preserve SPDX headers and add them to new files in repositories that use them.
 Update BASE_APP_VERSION in each changed file that declares it.
-Update the SPDX-FileCopyrightText year in each changed file.
+Update the SPDX-FileCopyrightText year in each changed file
+or in its REUSE.toml annotation.
 When versions are date-based, such as 0.9.YYYYMMDD, same-day commits share
 one value.
 Update the version and year before committing, not after.
