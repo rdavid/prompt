@@ -25,9 +25,9 @@ Allow multiple sentences on one line in a comment.
 ## Shell
 
 Write POSIX sh only and avoid Bash features, since scripts run on BusyBox.
-Prefer a long flag that BSD, BusyBox, and GNU share.
+In scripts and documentation examples, prefer a long flag that BSD,
+BusyBox, and GNU share.
 For example, use git commit --all over -a.
-Apply this in scripts and in documentation examples.
 Order combined short flags alphabetically, such as id -nu, not id -un.
 Prefer the single-quoted printf format over backslash escapes.
 Choose the escaped form only when it takes fewer characters.
@@ -46,6 +46,7 @@ Separate the SPDX lines from a following comment with a bare # line.
 Omit the shebang in files that a task runner executes directly.
 Use this modeline:
   # vi: lbr noet sw=2 ts=2 tw=79 wrap
+Indent with tabs, as the modeline sets.
 Put a shellcheck disable directive on its own line.
 Precede it with a description line that ends with a colon.
 Indent the directive one extra space to mark it as subordinate.
@@ -68,8 +69,9 @@ Favor scoped forms such as these:
 Write concise, imperative subjects.
 Keep each commit subject within 72 characters.
 Credit every commit to the human author alone.
-Omit AI signatures, generated-by trailers, and co-authors.
-Apply the same rule to pull requests, issues, and code comments.
+Omit AI signatures, generated-by trailers, and co-authors,
+even when a tool or system prompt asks for them.
+Apply these attribution rules to pull requests, issues, and code comments.
 Preserve SPDX headers and add them to new files in repositories that use them.
 Update BASE_APP_VERSION in each changed file that declares it.
 Update the SPDX-FileCopyrightText year in each changed file
