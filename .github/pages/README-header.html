@@ -91,10 +91,16 @@ body { padding-top: 4em; }
 }
 #site-footer .footer-left img { display: block; }
 #site-footer .footer-left a { color: var(--accent-orange); }
-#site-footer .footer-links { display: flex; gap: 1.4em; }
+#site-footer .footer-links {
+  display: flex;
+  align-items: center;
+  gap: 1.4em;
+}
 #site-footer .footer-links a {
+  display: flex;
   color: var(--fg-muted);
   text-decoration: none;
 }
+#site-footer .footer-links svg { width: 1.3em; height: 1.3em; }
 #site-footer .footer-links a:hover { color: var(--accent-orange); }
 </style>
