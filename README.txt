@@ -41,15 +41,16 @@ Capitalize script-level variables, such as SRC or TGT.
 ## Scripts
 
 Open each script with the shebang, the modeline, and the SPDX lines.
-Then add any shellcheck disable block, followed by the description comment.
+Then add the description comment, followed by any shellcheck disable block.
 Separate the SPDX lines from a following comment with a bare # line.
 Omit the shebang in files that a task runner executes directly.
 Use this modeline:
   # vi: lbr noet sw=2 ts=2 tw=79 wrap
 Indent with tabs, as the modeline sets.
-Put a shellcheck disable directive on its own line.
-Precede it with a description line that ends with a colon.
-Indent the directive one extra space to mark it as subordinate.
+Put shellcheck directives on their own line, apart from any code.
+Combine several on one line, sorted by name, as in disable=SC1091 shell=sh.
+Precede the line with a description line that ends with a colon.
+Indent the directive line one extra space to mark it as subordinate.
 
 ## Build
 
