@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
-      - uses: hermes-labs-ai/lintlang@v0.8.3
+      - uses: hermes-labs-ai/lintlang@v0.9.0
         with:
           fail-on: fail
           path: README.txt
